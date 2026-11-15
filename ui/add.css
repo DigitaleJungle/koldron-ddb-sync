@@ -1,0 +1,221 @@
+/* The addon's own look, close to the app's (it can't read the app's tokens). Sizes as the app's tokens.css. */
+:root {
+  --text: #1f2023;
+  --muted: #5d5f66;
+  --field: #ffffff;
+  --sunken: #f0f0f2;
+  --border: #c9cacf;
+  --accent: #8a4b16;
+  --accent-text: #ffffff;
+  --danger: #b3261e;
+  --danger-fill: #c4342b;
+  --danger-soft: #fbe9e7;
+  --focus: #2f5fd0;
+  --avatar-pick-size: 160px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --text: #e8e8ea;
+  --muted: #a7a9b0;
+  --field: #1e1f22;
+  --sunken: #2a2b2f;
+  --border: #45474d;
+  --accent: #d9904a;
+  --accent-text: #1a1206;
+  --danger: #f2b8b5;
+  --danger-fill: #d0473d;
+  --danger-soft: #3b1715;
+  --focus: #8fb0ff;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px 8px 0; /* room for the picture's ✕, which sticks out of its corner */
+  background: transparent;
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.small-text {
+  font-size: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.identity {
+  display: flex;
+  gap: 20px;
+}
+
+.picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frame {
+  position: relative;
+}
+
+.avatar {
+  width: var(--avatar-pick-size);
+  height: var(--avatar-pick-size);
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+.avatar svg {
+  width: calc(var(--avatar-pick-size) / 2);
+  height: calc(var(--avatar-pick-size) / 2);
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.avatar.draggable {
+  background-repeat: no-repeat;
+  background-size: cover;
+  cursor: grab;
+  touch-action: none;
+}
+
+.avatar.dragging {
+  cursor: grabbing;
+}
+
+/* Remove: a red dot with a cross on the picture's top-right corner. */
+.remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: 0;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--danger-fill);
+  color: #ffffff;
+}
+
+.remove svg {
+  width: 16px;
+  height: 16px;
+}
+
+.remove:hover {
+  filter: brightness(1.1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+input {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible,
+.avatar:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button.small {
+  min-height: 28px;
+  padding: 0 12px;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .identity {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

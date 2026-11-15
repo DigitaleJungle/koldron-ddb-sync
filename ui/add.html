@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>D&amp;D Beyond</title>
+    <link rel="stylesheet" href="add.css" />
+    <script type="module" src="add.js"></script>
+  </head>
+  <body>
+    <form id="form" novalidate>
+      <p class="hint">In D&amp;D Beyond, set the character to Public, then Share, and paste the link.</p>
+      <label class="field">
+        <span>Share link <span aria-hidden="true">*</span></span>
+        <input id="link" type="url" required autocomplete="off" placeholder="https://www.dndbeyond.com/characters/…" />
+      </label>
+      <div class="identity">
+        <!-- The app's character form's picture: a square frame; a picked picture is dragged (or moved with the arrow
+             keys) to choose the part that shows; the red ✕ removes it. Without one, D&D Beyond's picture is used. -->
+        <div class="picture">
+          <div class="frame">
+            <div id="avatar" class="avatar" aria-label="Picture">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
+            </div>
+            <button type="button" id="remove" class="remove" aria-label="Remove picture" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" tabindex="-1" />
+          <button type="button" id="choose" class="small">Choose picture</button>
+          <p id="picture-note" class="hint small-text">Empty: D&amp;D Beyond's</p>
+        </div>
+        <div class="fields">
+          <label class="field">
+            <span>Name</span>
+            <input id="name" maxlength="100" autocomplete="off" placeholder="From D&amp;D Beyond" />
+          </label>
+          <label class="field" id="player-field">
+            <span>Player</span>
+            <input id="player" maxlength="100" autocomplete="off" />
+          </label>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="save" class="primary">Add character</button>
+      </div>
+    </form>
+  </body>
+</html>
