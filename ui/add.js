@@ -170,7 +170,7 @@ $("form").addEventListener("submit", async (event) => {
           updatedAt: 0,
           linked: null,
         })
-      : await call("characters.save", campaign, { ...editing, ...(await statsOf(data)) });
+      : await call("characters.save", campaign, { ...editing, ...statsOf(data) });
     // Saved already: link it and edit it from here on, so a failed picture can be tried again without a second
     // character (as the app's own form does).
     links[linkKey(campaign, saved.id)] = { link };

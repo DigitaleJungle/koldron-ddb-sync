@@ -46,24 +46,10 @@ export async function fetchCharacter(link) {
   return body.data;
 }
 
-let owns = null;
-
-/** The fields this addon owns, as its manifest says (`characters.owns`): the app only takes those from it. */
-function ownedFields() {
-  owns ??= fetch("../addon.json")
-    .then((r) => r.json())
-    .then((manifest) => manifest.characters?.owns ?? [])
-    .catch((e) => {
-      owns = null; // try again next time
-      throw e;
-    });
-  return owns;
-}
-
-/** D&D Beyond's values of the fields this addon owns, so a sync compares and sends only those. */
-export async function statsOf(data) {
-  const [fields, fresh] = [await ownedFields(), sheet(data)];
-  return Object.fromEntries(fields.filter((f) => f in fresh).map((f) => [f, fresh[f]]));
+/** D&D Beyond's values of the fields this addon owns (all `sheet` fills but the name), so a sync compares and sends only those. */
+export function statsOf(data) {
+  const { name, ...stats } = sheet(data);
+  return stats;
 }
 
 /** Sets D&D Beyond's picture on the character. A picture that can't be had is no reason to fail: it's left out. */
@@ -89,7 +75,7 @@ export async function syncCampaign(campaign) {
     const link = links[linkKey(campaign, character.id)];
     if (!link) continue;
     try {
-      const fresh = await statsOf(await fetchCharacter(link.link));
+      const fresh = statsOf(await fetchCharacter(link.link));
       if (changed(character, fresh)) await call("characters.save", campaign, { ...character, ...fresh });
       results.push({ id: character.id, name: character.name, error: null });
     } catch (e) {

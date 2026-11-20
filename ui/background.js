@@ -28,13 +28,16 @@ function tell(results) {
 async function sync() {
   if (running || !campaign || document.visibilityState === "hidden") return;
   running = true;
+  const ran = campaign;
   try {
-    tell(await syncCampaign(campaign));
+    tell(await syncCampaign(ran));
   } catch {
     // an archived or missing campaign: nothing to keep up to date
   } finally {
     running = false;
   }
+  // Another campaign was opened meanwhile: its sync was skipped while this one ran.
+  if (campaign !== ran) sync();
 }
 
 onContext((context) => {
