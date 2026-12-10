@@ -2,8 +2,9 @@
   "api": 1,
   "id": "ddb-sync",
   "name": "D&D Beyond characters",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MPL-2.0",
+  "github": "https://github.com/DigitaleJungle/koldron-ddb-sync",
   "permissions": ["characters:write", "net:character-service.dndbeyond.com", "net:www.dndbeyond.com"],
   "characters": {
     "label": "D&D Beyond",
