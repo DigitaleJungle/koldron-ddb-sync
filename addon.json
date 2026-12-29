@@ -2,7 +2,8 @@
   "api": 1,
   "id": "ddb-sync",
   "name": "D&D Beyond characters",
-  "version": "1.0.2",
+  "version": "1.1.0",
+  "minApp": "1.4.0",
   "license": "MPL-2.0",
   "github": "https://github.com/DigitaleJungle/koldron-ddb-sync",
   "permissions": ["characters:write", "net:character-service.dndbeyond.com", "net:www.dndbeyond.com"],
@@ -11,5 +12,6 @@
     "entry": "ui/add.html",
     "owns": ["classes", "maxHp", "currentHp", "tempHp", "ac", "initiative", "passivePerception", "passiveInsight", "passiveInvestigation", "deathSaves"]
   },
-  "background": "ui/background.html"
+  "background": "ui/background.html",
+  "header": [{ "id": "refresh", "label": "Update from D&D Beyond", "icon": "refresh", "screen": "characters" }]
 }
